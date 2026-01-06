@@ -1,0 +1,46 @@
+[package]
+name = "gpio"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "gpio-output"
+path = "src/main.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "gpio-input-pullup"
+path = "src/input_pullup.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "gpio-input-pulldown"
+path = "src/input_pulldown.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "gpio-input-pullup-led"
+path = "src/input_pullup_led.rs"
+test = false
+bench = false
+
+
+[dependencies]
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.5"
+stm32f1xx-hal = { version = "0.11.0", features = ["stm32f103", "medium"] }
+semihosting = { version = "0.1.21", features = ["stdio"] }
+panic-probe = { version = "1.0", features = ["print-defmt"] }
+defmt = "1.0.1"
+defmt-rtt = "1.1.0"
+
+[profile.dev]
+opt-level = 's'
+codegen-units = 1
+
+[profile.release]
+opt-level = 'z'
+lto = true
